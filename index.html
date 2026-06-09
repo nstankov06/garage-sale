@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GARAGE SALE | MAIN</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="light-flash"></div>
+    <div class="metal-overlay"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">GARAGE SALE</div>
+            <div class="nav">
+                <a href="shop.html">SHOP</a>
+                <a href="archive.html">ARCHIVE</a>
+                <a href="stories.html">STORIES</a>
+                <a href="search.html">SEARCH</a>
+                <a href="cart.html">CART (<span id="cart-count">0</span>)</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>GARAGE<br>SALE</h1>
+            <div class="season-row">
+                <span>SPRING/SUMMER 25</span>
+                <span>AUTUMN/WINTER 24</span>
+            </div>
+            <p class="tagline">CASH ONLY // NO RETURNS</p>
+            <p class="quote">"no fake vintage, just real garbage"</p>
+            <a href="shop.html" class="btn">VIEW FINDS</a>
+        </section>
+
+        <section class="catalog">
+            <div class="catalog-header">
+                <h2>LAST CHANCE</h2>
+                <div class="sub">— few pieces left —</div>
+            </div>
+            <div class="products-grid" id="featured-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>NO RIGHTS RESERVED // DESTROY COPYRIGHT</p>
+        <p>based in a dirty garage</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const inStock = allProducts.filter(p => p.in_stock === true);
+        const shuffled = [...inStock];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        const featured = shuffled.slice(0, 6);
+        
+        const grid = document.getElementById('featured-grid');
+        if (grid) {
+            grid.innerHTML = '';
+            featured.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img class="product-img" src="${prod.img}" alt="${prod.name}">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-price">$${prod.price}</div>
+                    <button class="buy-btn add-to-cart" data-id="${prod.id}">ADD TO CART</button>
+                `;
+                grid.appendChild(card);
+            });
+            if (typeof attachCartButtons === 'function') attachCartButtons();
+        }
+        if (typeof updateCartCount === 'function') updateCartCount();
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ARCHIVE | GARAGE SALE</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="light-flash"></div>
+    <div class="metal-overlay"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="logo">GARAGE SALE</div>
+            <div class="nav">
+                <a href="shop.html">SHOP</a>
+                <a href="archive.html" class="active">ARCHIVE</a>
+                <a href="stories.html">STORIES</a>
+                <a href="search.html">SEARCH</a>
+                <a href="cart.html">CART (<span id="cart-count">0</span>)</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <h1>ARCHIVE</h1>
+            <p class="tagline">sold out — past gems</p>
+        </section>
+
+        <div class="filter-bar">
+            <button data-category="all" class="filter-btn active">ALL</button>
+            <button data-category="outerwear" class="filter-btn">OUTERWEAR</button>
+            <button data-category="bottoms" class="filter-btn">BOTTOMS</button>
+            <button data-category="accessories" class="filter-btn">ACCESSORIES</button>
+        </div>
+
+        <section class="catalog">
+            <div class="products-grid" id="archive-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>NO RIGHTS RESERVED // DESTROY COPYRIGHT</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="cart.js"></script>
+    <script src="archive.js"></script>
+</body>
+</html>
